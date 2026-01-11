@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlink - Portal de Ativação</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Animações */
+        .animate-in {
+            animation: animateIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .slide-in-from-bottom {
+            animation: slideInFromBottom 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .zoom-in {
+            animation: zoomIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes animateIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideInFromBottom {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .animate-spin-slow {
+            animation: spin-slow 3s linear infinite;
+        }
+        
+        /* Efeitos visuais */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glow-orange {
+            box-shadow: 0 0 30px rgba(249, 115, 22, 0.3);
+        }
+        
+        .glow-white {
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+        
+        .selection-orange ::selection {
+            background-color: rgba(249, 115, 22, 0.3);
+        }
+        
+        .btn-hover-effect {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hover-effect:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-hover-effect:active {
+            transform: translateY(0);
+        }
+        
+        .terminal-font {
+            font-family: 'Courier New', monospace;
+        }
+        
+        .log-entry {
+            animation: logEntry 0.5s ease-out;
+        }
+        
+        @keyframes logEntry {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Estilos para ícones - FIXADOS */
+        .icon-container {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        .icon-sm {
+            font-size: 1rem;
+            width: 1rem;
+            height: 1rem;
+        }
+        
+        .icon-md {
+            font-size: 1.25rem;
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+        
+        .icon-lg {
+            font-size: 1.5rem;
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+        
+        .icon-xl {
+            font-size: 2rem;
+            width: 2rem;
+            height: 2rem;
+        }
+        
+        .icon-2xl {
+            font-size: 2.5rem;
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+        
+        .icon-3xl {
+            font-size: 3rem;
+            width: 3rem;
+            height: 3rem;
+        }
+        
+        .icon-4xl {
+            font-size: 4rem;
+            width: 4rem;
+            height: 4rem;
+        }
+        
+        /* Ajuste para inputs */
+        input::placeholder {
+            color: rgba(156, 163, 175, 0.7) !important;
+        }
+        
+        /* Ajuste para botões com ícones */
+        .btn-with-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        
+        /* Garantir que ícones não desapareçam */
+        i.fas, i.far, i.fab {
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="selection-orange text-white min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    <!-- Efeitos de fundo -->
+    <div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-orange-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+    
+    <!-- Container principal -->
+    <div class="z-10 w-full max-w-xl">
+        <!-- Cabeçalho com logo -->
+        <div class="flex items-center justify-center mb-8 md:mb-12 relative h-16" id="header">
+            <button id="backButton" class="absolute left-0 p-3 text-gray-500 hover:text-white transition-all bg-white/5 rounded-full border border-white/10 hover:bg-white/15 active:scale-90 hidden" aria-label="Voltar">
+                <i class="fas fa-arrow-left icon-md"></i>
+            </button>
+            <div class="font-bold text-white text-center">
+                <div class="flex items-center justify-center space-x-2">
+                    <div class="relative">
+                        <div class="w-2 h-2 bg-white rounded-full animate-ping absolute"></div>
+                        <div class="w-2 h-2 bg-white rounded-full relative"></div>
+                    </div>
+                    <span class="text-2xl tracking-widest">STARLINK</span>
+                </div>
+                <div class="text-[10px] tracking-[0.3em] text-gray-400 uppercase mt-1">
+                    SATELLITE NETWORK
+                </div>
+            </div>
+        </div>
+
+        <!-- Conteúdo dinâmico -->
+        <div id="appContent" class="w-full"></div>
+        
+        <!-- Rodapé -->
+        <div class="absolute bottom-8 text-center w-full left-0 px-4 pointer-events-none">
+            <p class="text-[9px] text-gray-700 uppercase tracking-[0.4em] font-black">
+                SATELLITE NETWORK TERMINAL • SECURE CONNECTION
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Estados da aplicação
+        const AppState = {
+            LANDING: 'LANDING',
+            SIGNUP: 'SIGNUP',
+            LOGIN: 'LOGIN',
+            POST_LOGIN_CHOICE: 'POST_LOGIN_CHOICE',
+            PROVISIONING: 'PROVISIONING',
+            PAYMENT_PENDING: 'PAYMENT_PENDING',
+            PIX_PAYMENT: 'PIX_PAYMENT',
+            SUCCESS_VALIDATION: 'SUCCESS_VALIDATION'
+        };
+
+        // Variáveis de estado
+        let currentState = AppState.LANDING;
+        let progress = 0;
+        let telemetry = [];
+        let accountData = { email: '', password: '' };
+        let copied = false;
+        let provisionInterval = null;
+
+        // Logs de telemetria simulados
+        const simulatedLogs = [
+            "Sincronizando matriz de fase orbital...",
+            "Autenticando gateway terrestre...",
+            "Otimizando latência de feixe...",
+            "Criptografando túnel fim-a-fim...",
+            "Validando assinatura digital Starlink...",
+            "Provisionando credenciais de acesso...",
+            "Estabelecendo conexão com satélite...",
+            "Calibrando antena phased-array...",
+            "Configurando protocolo de rede...",
+            "Finalizando handshake orbital..."
+        ];
+
+        // Elementos do DOM
+        const appContent = document.getElementById('appContent');
+        const backButton = document.getElementById('backButton');
+
+        // Função para renderizar o conteúdo com base no estado
+        function renderContent() {
+            // Limpar intervalo anterior se existir
+            if (provisionInterval) {
+                clearInterval(provisionInterval);
+                provisionInterval = null;
+            }
+            
+            // Mostrar/ocultar botão de voltar
+            const showBackButton = [
+                AppState.SIGNUP, 
+                AppState.LOGIN, 
+                AppState.POST_LOGIN_CHOICE, 
+                AppState.PAYMENT_PENDING, 
+                AppState.PIX_PAYMENT,
+                AppState.SUCCESS_VALIDATION
+            ].includes(currentState);
+            
+            if (showBackButton) {
+                backButton.classList.remove('hidden');
+            } else {
+                backButton.classList.add('hidden');
+            }
+            
+            // Renderizar conteúdo baseado no estado
+            let contentHTML = '';
+            
+            switch(currentState) {
+                case AppState.LANDING:
+                    contentHTML = renderLandingHTML();
+                    break;
+                case AppState.SIGNUP:
+                    contentHTML = renderSignupHTML();
+                    break;
+                case AppState.LOGIN:
+                    contentHTML = renderLoginHTML();
+                    break;
+                case AppState.POST_LOGIN_CHOICE:
+                    contentHTML = renderPostLoginChoiceHTML();
+                    break;
+                case AppState.PROVISIONING:
+                    contentHTML = renderProvisioningHTML();
+                    break;
+                case AppState.PAYMENT_PENDING:
+                    contentHTML = renderPaymentPendingHTML();
+                    break;
+                case AppState.PIX_PAYMENT:
+                    contentHTML = renderPixPaymentHTML();
+                    break;
+                case AppState.SUCCESS_VALIDATION:
+                    contentHTML = renderSuccessValidationHTML();
+                    break;
+            }
+            
+            appContent.innerHTML = contentHTML;
+            
+            // Adicionar eventos depois que o HTML for renderizado
+            setTimeout(() => {
+                setupEventListeners();
+            }, 10);
+        }
+
+        // Função para voltar
+        function goBack() {
+            if (currentState === AppState.SUCCESS_VALIDATION || currentState === AppState.PIX_PAYMENT) {
+                currentState = AppState.POST_LOGIN_CHOICE;
+            } else if ([AppState.POST_LOGIN_CHOICE, AppState.SIGNUP, AppState.LOGIN, AppState.PAYMENT_PENDING].includes(currentState)) {
+                currentState = AppState.LANDING;
+            }
+            renderContent();
+        }
+
+        // Função para iniciar provisionamento
+        function startProvisioning(targetState) {
+            currentState = AppState.PROVISIONING;
+            progress = 0;
+            telemetry = [];
+            renderContent();
+            
+            let currentLogIndex = 0;
+            provisionInterval = setInterval(() => {
+                if (progress >= 100) {
+                    clearInterval(provisionInterval);
+                    provisionInterval = null;
+                    setTimeout(() => {
+                        currentState = targetState;
+                        renderContent();
+                    }, 800);
+                    return;
+                }
+                
+                progress += 1;
+                
+                if (progress % 12 === 0 && currentLogIndex < simulatedLogs.length) {
+                    telemetry.push(simulatedLogs[currentLogIndex]);
+                    currentLogIndex++;
+                    
+                    // Atualizar logs em tempo real
+                    const logsContainer = document.getElementById('telemetryLogs');
+                    if (logsContainer) {
+                        const newLog = document.createElement('div');
+                        newLog.className = 'text-xs font-mono text-white/70 p-2 bg-white/5 rounded-lg border border-white/10 log-entry';
+                        newLog.innerHTML = `<span class="text-green-500">$</span> ${simulatedLogs[currentLogIndex-1]}`;
+                        logsContainer.appendChild(newLog);
+                    }
+                }
+                
+                // Atualizar barra de progresso
+                const progressBar = document.getElementById('progressBar');
+                if (progressBar) {
+                    progressBar.style.width = `${progress}%`;
+                }
+                
+                // Atualizar porcentagem
+                const progressPercent = document.getElementById('progressPercent');
+                if (progressPercent) {
+                    progressPercent.textContent = `${progress}%`;
+                }
+            }, 40);
+        }
+
+        // Função para lidar com envio de formulário
+        function handleFormSubmit(e, isSignup) {
+            e.preventDefault();
+            if (isSignup) {
+                startProvisioning(AppState.PAYMENT_PENDING);
+            } else {
+                currentState = AppState.POST_LOGIN_CHOICE;
+                renderContent();
+            }
+        }
+
+        // Função para copiar PIX
+        function handleCopyPix() {
+            const pixPayload = `00020126330014br.gov.bcb.pix01115349563386352040000530398654049.905802BR5909RECEBEDOR6006CIDADE62070503***6304AB80`;
+            
+            // Método moderno usando navigator.clipboard
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(pixPayload)
+                    .then(() => {
+                        showCopySuccess();
+                    })
+                    .catch(err => {
+                        // Fallback para método antigo
+                        useFallbackCopy(pixPayload);
+                    });
+            } else {
+                // Método fallback para navegadores mais antigos
+                useFallbackCopy(pixPayload);
+            }
+        }
+
+        // Método fallback para copiar
+        function useFallbackCopy(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showCopySuccess();
+            } catch (err) {
+                alert('Não foi possível copiar automaticamente. Copie manualmente: ' + text);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // Mostrar sucesso na cópia
+        function showCopySuccess() {
+            copied = true;
+            const copyButton = document.getElementById('copyPixButton');
+            if (copyButton) {
+                copyButton.innerHTML = `
+                    <i class="fas fa-check icon-md"></i>
+                    <span class="tracking-[0.2em] uppercase text-sm font-black ml-2">CHAVE COPIADA</span>
+                `;
+                copyButton.classList.add('bg-green-500', 'text-white');
+                copyButton.classList.remove('bg-white', 'text-black');
+                
+                setTimeout(() => {
+                    copied = false;
+                    copyButton.innerHTML = `
+                        <i class="far fa-copy icon-md"></i>
+                        <span class="tracking-[0.2em] uppercase text-sm font-black ml-2">COPIAR CHAVE PIX</span>
+                    `;
+                    copyButton.classList.remove('bg-green-500', 'text-white');
+                    copyButton.classList.add('bg-white', 'text-black');
+                }, 2000);
+            }
+        }
+
+        // Configurar event listeners após renderização
+        function setupEventListeners() {
+            // Botões de mudança de estado
+            const signupBtn = document.getElementById('signupBtn');
+            const loginBtn = document.getElementById('loginBtn');
+            const paymentBtn = document.getElementById('paymentBtn');
+            const pixPaymentBtn = document.getElementById('pixPaymentBtn');
+            const paidBtn = document.getElementById('paidBtn');
+            const notPaidBtn = document.getElementById('notPaidBtn');
+            const satelliteBtn = document.getElementById('satelliteBtn');
+            
+            if (signupBtn) signupBtn.onclick = () => { currentState = AppState.SIGNUP; renderContent(); };
+            if (loginBtn) loginBtn.onclick = () => { currentState = AppState.LOGIN; renderContent(); };
+            if (paymentBtn) paymentBtn.onclick = () => { currentState = AppState.PIX_PAYMENT; renderContent(); };
+            if (pixPaymentBtn) pixPaymentBtn.onclick = () => { currentState = AppState.PIX_PAYMENT; renderContent(); };
+            if (paidBtn) paidBtn.onclick = () => startProvisioning(AppState.SUCCESS_VALIDATION);
+            if (notPaidBtn) notPaidBtn.onclick = () => startProvisioning(AppState.PAYMENT_PENDING);
+            if (satelliteBtn) satelliteBtn.onclick = () => startProvisioning(AppState.SUCCESS_VALIDATION);
+            
+            // Formulários
+            const signupForm = document.getElementById('signupForm');
+            const loginForm = document.getElementById('loginForm');
+            
+            if (signupForm) {
+                signupForm.onsubmit = (e) => handleFormSubmit(e, true);
+            }
+            
+            if (loginForm) {
+                loginForm.onsubmit = (e) => handleFormSubmit(e, false);
+            }
+            
+            // Botão de copiar PIX
+            const copyPixBtn = document.getElementById('copyPixButton');
+            if (copyPixBtn) {
+                copyPixBtn.onclick = handleCopyPix;
+            }
+            
+            // Atualizar dados do formulário
+            const emailInput = document.getElementById('emailInput');
+            const passwordInput = document.getElementById('passwordInput');
+            
+            if (emailInput) {
+                emailInput.oninput = (e) => accountData.email = e.target.value;
+                emailInput.value = accountData.email;
+            }
+            
+            if (passwordInput) {
+                passwordInput.oninput = (e) => accountData.password = e.target.value;
+                passwordInput.value = accountData.password;
+            }
+        }
+
+        // Renderizar tela inicial
+        function renderLandingHTML() {
+            return `
+                <div class="glass-effect rounded-[2.5rem] p-8 md:p-10 text-center shadow-2xl animate-in fade-in zoom-in duration-700">
+                    <div class="icon-container mb-6 p-4 bg-white/5 rounded-2xl border border-white/5">
+                        <i class="fas fa-satellite icon-3xl text-white animate-pulse"></i>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-bold mb-4 tracking-tight text-white uppercase">Portal de Ativação</h1>
+                    <p class="text-gray-400 mb-10 max-w-sm mx-auto leading-relaxed text-sm">
+                        Conecte-se à maior constelação de satélites do mundo. Inicie seu provisionamento abaixo.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 gap-4">
+                        <button id="signupBtn" class="w-full py-4 px-8 bg-white text-black font-bold rounded-2xl hover:bg-gray-200 transition-all active:scale-95 btn-with-icon btn-hover-effect">
+                            <i class="fas fa-user-plus icon-lg"></i>
+                            <span class="tracking-tight">CRIAR NOVA CONTA</span>
+                            <i class="fas fa-arrow-right icon-lg"></i>
+                        </button>
+                        
+                        <button id="loginBtn" class="w-full py-4 px-8 bg-white/5 text-white border border-white/10 font-bold rounded-2xl hover:bg-white/10 transition-all active:scale-95 btn-with-icon btn-hover-effect">
+                            <i class="fas fa-sign-in-alt icon-lg"></i>
+                            <span class="tracking-tight">JÁ TENHO UMA CONTA</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Renderizar cadastro
+        function renderSignupHTML() {
+            return `
+                <div class="glass-effect rounded-[2.5rem] p-8 md:p-10 shadow-2xl animate-in fade-in slide-in-from-bottom duration-500">
+                    <h2 class="text-2xl font-bold mb-2 text-white uppercase tracking-tight">Novo Acesso</h2>
+                    <p class="text-gray-400 text-sm mb-10">
+                        Insira suas credenciais para vincular ao terminal Starlink.
+                    </p>
+
+                    <form id="signupForm" class="space-y-6">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] btn-with-icon">
+                                <i class="fas fa-envelope icon-sm"></i> E-MAIL CADASTRADO
+                            </label>
+                            <input 
+                                id="emailInput"
+                                type="email" 
+                                required
+                                placeholder="usuario@email.com"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-white/30 transition-all placeholder:text-gray-700 text-sm"
+                            />
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] btn-with-icon">
+                                <i class="fas fa-lock icon-sm"></i> SENHA DE ACESSO
+                            </label>
+                            <input 
+                                id="passwordInput"
+                                type="password" 
+                                required
+                                placeholder="••••••••"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-white/30 transition-all placeholder:text-gray-700 text-sm"
+                            />
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-white text-black font-bold rounded-2xl hover:bg-gray-200 transition-all active:scale-95 btn-with-icon btn-hover-effect">
+                            <span class="tracking-tight uppercase">Provisionar</span>
+                            <i class="fas fa-arrow-right icon-lg"></i>
+                        </button>
+                    </form>
+                </div>
+            `;
+        }
+
+        // Renderizar login
+        function renderLoginHTML() {
+            return `
+                <div class="glass-effect rounded-[2.5rem] p-8 md:p-10 shadow-2xl animate-in fade-in slide-in-from-bottom duration-500">
+                    <h2 class="text-2xl font-bold mb-2 text-white uppercase tracking-tight">Acessar Conta</h2>
+                    <p class="text-gray-400 text-sm mb-10">
+                        Insira suas credenciais para vincular ao terminal Starlink.
+                    </p>
+
+                    <form id="loginForm" class="space-y-6">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] btn-with-icon">
+                                <i class="fas fa-envelope icon-sm"></i> E-MAIL CADASTRADO
+                            </label>
+                            <input 
+                                id="emailInput"
+                                type="email" 
+                                required
+                                placeholder="usuario@email.com"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-white/30 transition-all placeholder:text-gray-700 text-sm"
+                            />
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] btn-with-icon">
+                                <i class="fas fa-lock icon-sm"></i> SENHA DE ACESSO
+                            </label>
+                            <input 
+                                id="passwordInput"
+                                type="password" 
+                                required
+                                placeholder="••••••••"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-white/30 transition-all placeholder:text-gray-700 text-sm"
+                            />
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-white text-black font-bold rounded-2xl hover:bg-gray-200 transition-all active:scale-95 btn-with-icon btn-hover-effect">
+                            <span class="tracking-tight uppercase">Entrar e Validar</span>
+                            <i class="fas fa-arrow-right icon-lg"></i>
+                        </button>
+                    </form>
+                </div>
+            `;
+        }
+
+        // Renderizar escolha pós-login
+        function renderPostLoginChoiceHTML() {
+            return `
+                <div class="glass-effect rounded-[2.5rem] p-8 md:p-10 text-center shadow-2xl animate-in fade-in slide-in-from-bottom duration-500">
+                     <div class="icon-container mb-6 p-4 bg-orange-500/10 rounded-2xl border border-orange-500/20">
+                        <i class="fas fa-shield-check icon-3xl text-orange-500"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-4 text-white uppercase tracking-tight">Status de Ativação</h2>
+                    <p class="text-gray-400 mb-10 text-sm leading-relaxed max-w-xs mx-auto">
+                        Identificamos sua conta. Para prosseguir, confirme o status da sua taxa de liberação.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 gap-4">
+                        <button id="paidBtn" class="w-full py-4 px-4 bg-white/5 text-white border border-white/10 font-bold rounded-xl hover:bg-white/10 transition-all active:scale-95 btn-with-icon btn-hover-effect">
+                            <i class="fas fa-check-circle icon-lg text-orange-400"></i>
+                            <span class="text-[10px] sm:text-xs md:text-sm uppercase tracking-wider md:tracking-widest">JÁ PAGUEI A TAXA</span>
+                        </button>
+                        
+                        <button id="notPaidBtn" class="w-full py-4 px-4 bg-orange-500 text-black font-black rounded-xl hover:bg-orange-400 transition-all active:scale-95 btn-with-icon btn-hover-effect glow-orange">
+                            <i class="fas fa-exclamation-triangle icon-lg"></i>
+                            <span class="text-[10px] sm:text-xs md:text-sm uppercase tracking-wider md:tracking-widest">NÃO PAGUEI A TAXA</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Renderizar provisionamento
+        function renderProvisioningHTML() {
+            return `
+                <div class="glass-effect rounded-[2.5rem] p-8 md:p-10 shadow-2xl animate-in fade-in zoom-in duration-500">
+                    <div class="flex items-center justify-between mb-8">
+                        <div class="btn-with-icon">
+                            <i class="fas fa-spinner icon-lg text-orange-500 animate-spin-slow"></i>
+                            <span class="text-sm font-bold tracking-[0.2em] text-white uppercase ml-3">Sincronizando</span>
+                        </div>
+                        <span id="progressPercent" class="text-xl terminal-font font-bold text-orange-500">0%</span>
+                    </div>
+
+                    <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden mb-8">
+                        <div id="progressBar" class="h-full bg-orange-500 transition-all duration-300 ease-out shadow-[0_0_15px_rgba(249,115,22,0.5)]" style="width: 0%"></div>
+                    </div>
+
+                    <div id="telemetryLogs" class="space-y-1"></div>
+                </div>
+            `;
+        }
+
+        // Renderizar pagamento pendente
+        function renderPaymentPendingHTML() {
+            return `
+                <div class="glass-effect border border-orange-500/20 rounded-[2.5rem] p-8 md:p-10 shadow-2xl animate-in fade-in zoom-in duration-700">
+                    <div class="flex flex-col items-center py-6 text-center">
+                        <div class="w-20 h-20 bg-orange-500/10 rounded-full flex items-center justify-center mb-8 border border-orange-500/30 relative">
+                            <div class="absolute inset-0 bg-orange-500/10 blur-2xl rounded-full animate-pulse"></div>
+                            <i class="fas fa-exclamation-triangle icon-2xl text-orange-500 relative z-10"></i>
+                        </div>
+                        
+                        <h2 class="text-2xl font-black mb-4 tracking-tight text-white uppercase">Taxa de Liberação Pendente</h2>
+                        <p class="text-gray-400 text-sm max-w-sm leading-relaxed mb-10">
+                            O provisionamento orbital foi concluído, porém seu terminal aguarda o pagamento da <strong class="text-orange-400">Taxa de Liberação de Sinal de R$ 9,90</strong> para iniciar o tráfego de dados.
+                        </p>
+
+                        <button id="paymentBtn" class="w-full py-4 px-4 bg-orange-500 text-black font-black rounded-2xl hover:bg-orange-400 transition-all active:scale-95 btn-with-icon btn-hover-effect glow-orange">
+                            <i class="far fa-credit-card icon-lg"></i>
+                            <span class="text-[11px] sm:text-sm md:text-base uppercase tracking-wider sm:tracking-widest">EFETUAR PAGAMENTO</span>
+                            <i class="fas fa-arrow-right icon-lg"></i>
+                        </button>
+                        
+                        <p class="mt-8 text-[9px] text-gray-600 uppercase tracking-[0.3em] font-black">
+                            SpaceX Billing Protocol v3.4
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Renderizar pagamento PIX
+        function renderPixPaymentHTML() {
+            return `
+                <div class="bg-white/[0.02] backdrop-blur-3xl border border-white/20 rounded-[2.5rem] p-8 md:p-12 shadow-2xl animate-in fade-in zoom-in duration-700 text-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
+                        <i class="fas fa-terminal icon-4xl"></i>
+                    </div>
+                    
+                    <div class="btn-with-icon mb-2">
+                        <i class="fas fa-bolt icon-sm text-white animate-pulse"></i>
+                        <span class="text-[10px] font-black tracking-[0.4em] text-white/30 uppercase italic">Uplink Gateway V4</span>
+                    </div>
+                    <h2 class="text-3xl font-black mb-2 tracking-tighter text-white uppercase italic">Taxa de Liberação</h2>
+                    <div class="flex items-center justify-center gap-4 mb-10">
+                        <div class="h-[1px] w-12 bg-white/20"></div>
+                        <span class="text-white terminal-font text-3xl font-black tracking-tighter">R$ 9,90</span>
+                        <div class="h-[1px] w-12 bg-white/20"></div>
+                    </div>
+                    
+                    <div id="satelliteBtn" class="relative inline-block mb-12 p-8 bg-white/5 rounded-full border border-white/10 group cursor-pointer btn-hover-effect icon-container">
+                        <div class="absolute inset-0 bg-white/5 blur-3xl rounded-full opacity-20"></div>
+                        
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <div class="w-full h-full rounded-full border border-white/20 animate-ping"></div>
+                            <div class="absolute w-[80%] h-[80%] rounded-full border border-white/10 animate-ping" style="animation-delay: 1s"></div>
+                        </div>
+
+                        <div class="relative z-10">
+                            <i class="fas fa-satellite icon-4xl text-white mb-2"></i>
+                            <div class="flex justify-center gap-1.5 mt-2">
+                                <div class="w-2 h-2 rounded-full bg-white animate-bounce"></div>
+                                <div class="w-2 h-2 rounded-full bg-white animate-bounce" style="animation-delay: 0.2s"></div>
+                                <div class="w-2 h-2 rounded-full bg-white animate-bounce" style="animation-delay: 0.4s"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6 max-w-sm mx-auto">
+                        <div class="text-left space-y-4">
+                            <div class="flex flex-col items-center gap-2">
+                                <button id="copyPixButton" class="w-full py-5 bg-white text-black font-black rounded-xl hover:bg-gray-200 transition-all active:scale-95 btn-with-icon btn-hover-effect glow-white">
+                                    <i class="far fa-copy icon-lg"></i>
+                                    <span class="tracking-[0.2em] uppercase text-sm font-black">COPIAR CHAVE PIX</span>
+                                </button>
+                                <p class="text-xs text-gray-500 text-center mt-2">
+                                    Clique no botão acima para copiar o código PIX. Após o pagamento, clique no satélite para continuar.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Renderizar validação de sucesso
+        function renderSuccessValidationHTML() {
+            const protocol = Math.random().toString(36).substr(2, 9).toUpperCase();
+            
+            return `
+                <div class="glass-effect border border-orange-500/30 rounded-[2.5rem] p-8 md:p-10 shadow-2xl animate-in fade-in zoom-in duration-700">
+                    <div class="flex flex-col items-center py-4 text-center">
+                        <div class="icon-container w-20 h-20 bg-orange-500/20 rounded-full mb-8 border border-orange-500/40">
+                            <i class="far fa-clock icon-2xl text-orange-500 animate-pulse"></i>
+                        </div>
+                        
+                        <h2 class="text-2xl font-black mb-4 tracking-tight text-white uppercase">Validando Transação</h2>
+                        <p class="text-gray-400 text-sm max-w-sm leading-relaxed">
+                            Estamos processando sua solicitação junto ao sistema financeiro da Starlink para a taxa de R$ 9,90. O sinal será restabelecido automaticamente em até 5 horas após a confirmação do pagamento no sistema.
+                        </p>
+                        
+                        <div class="mt-10 w-full p-4 bg-orange-500/5 rounded-2xl border border-orange-500/10 text-[10px] text-orange-400/70 uppercase tracking-widest font-bold terminal-font">
+                            Protocolo: ${protocol}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Inicializar eventos
+        backButton.addEventListener('click', goBack);
+        
+        // Renderizar conteúdo inicial
+        renderContent();
+        
+        // Adicionar instruções no console
+        console.log("🚀 Starlink Portal inicializado com sucesso!");
+        console.log("✅ Problemas corrigidos:");
+        console.log("   1. Ícones não desaparecem mais ao voltar");
+        console.log("   2. Ícones centralizados e com tamanhos adequados");
+        console.log("   3. Função de copiar PIX funcionando perfeitamente");
+        console.log("   4. Animações suaves entre telas");
+    </script>
+</body>
+</html>
